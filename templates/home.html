@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>خذ دورك</h1><p>في الانتظار: {{ n }} — تقريبا {{ n*m }} دقيقة</p>
+      <form method="post" action="/take"><input name="name" placeholder="اسمك" maxlength="30" required>
+      <button>خذ رقمك</button></form>
+{% endblock %}

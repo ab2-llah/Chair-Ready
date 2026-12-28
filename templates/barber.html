@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<p>على الكرسي</p><div class="big">{{ cur[0].number if cur else '—' }}</div>
+      <h2>{{ cur[0].name if cur else '' }}</h2>
+      <form method="post" action="/next"><button>التالي</button></form>
+      <h3>في الانتظار: {{ wait|length }}</h3><ul>{% for r in wait %}<li>{{ r.number }} — {{ r.name }}</li>{% endfor %}</ul>
+      <form method="post" action="/add"><input name="name" placeholder="زبون بلا هاتف" maxlength="30" required>
+      <button>أضف للطابور</button></form><p><a href="/barber">تحديث</a> | <a href="/qr">رمز QR</a></p>
+{% endblock %}

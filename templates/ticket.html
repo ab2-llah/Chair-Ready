@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<p>رقمك</p>
+<div class="big">{{ t.number }}</div>
+      {% if t.status=='serving' %}<h1>دورك ضكا، تفضل</h1>
+      {% elif t.status=='waiting' %}<h2>قبلك: {{ ahead }}</h2><p>تقريبا {{ ahead*m }} دقيقة</p>
+      <form method="post" action="/cancel/{{ t.token }}"><button class="quiet">إلغاء دوري</button></form>
+      {% else %}<h2>انتهى هذا الدور</h2><a href="/">خذ رقما جديدا</a>{% endif %}
+{% endblock %}
