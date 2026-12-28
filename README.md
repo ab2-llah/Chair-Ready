@@ -1,26 +1,69 @@
 # Chair-Ready
 
-Chair-Ready is a small Arabic queue management app for barbershops. Customers can take a ticket and track their position, while the barber can manage the queue with a PIN.
+A web app that lets barbershop customers join a queue from their phone and follow their turn, instead of waiting inside the shop. The interface is in Arabic.
 
-## Requirements
+## Features
 
-- Python 3.10 or newer
+**Customers**
+- Take a ticket by entering a name
+- See the number of people ahead and an estimated waiting time
+- Get an on-screen message when it is their turn
+- Cancel a waiting ticket
+
+**Barber**
+- PIN-protected dashboard
+- Call the next customer with one button
+- Add walk-in customers who have no phone
+- Show a QR code that opens the customer page
+
+## Built with
+
+- Python and Flask
+- SQLite
+- HTML (Jinja templates) and CSS
+
+## Project structure
+
+```
+Chair-Ready/
+├── app.py              # Routes and queue logic
+├── requirements.txt    # Dependencies
+├── static/style.css    # Styling
+└── templates/          # HTML pages
+```
 
 ## Run locally
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-set BARBER_PIN=change-this-pin
+Requires Python 3.10 or newer. Commands for Windows PowerShell:
+
+```powershell
+git clone https://github.com/ab2-llah/Chair-Ready.git
+cd Chair-Ready
+python -m pip install -r requirements.txt
+$env:BARBER_PIN="change-this-pin"
 python app.py
 ```
 
-Open `http://localhost:5000`. Set `BARBER_PIN` to the PIN the barber will use.
+- Customer page: `http://127.0.0.1:5000`
+- Barber page: `http://127.0.0.1:5000/barber`
 
-## Environment variables
+To test from a phone, connect it to the same Wi-Fi and open `http://<computer-ip>:5000`.
 
-- `BARBER_PIN`: required PIN for barber controls.
-- `SECRET_KEY`: optional Flask session secret. A random secret is generated on each start when it is not set.
+## Configuration
 
-SQLite data is stored in `queue.db` and is excluded from Git.
+| Variable | Required | Description |
+|---|---|---|
+| `BARBER_PIN` | Yes | PIN for the barber dashboard |
+| `SECRET_KEY` | No | Flask session key. A random one is generated at each start if not set |
+
+The average haircut duration (20 minutes) can be changed with `MINUTES` in `app.py`.
+
+## Current limitations
+
+This is a prototype tested locally. It supports one shop with one chair, and it needs stronger security (login protection, CSRF tokens) and a production server before real use.
+
+## Planned improvements
+
+- Multiple barbers
+- Better notifications
+- Online deployment
